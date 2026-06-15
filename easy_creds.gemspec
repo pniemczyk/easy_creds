@@ -10,13 +10,14 @@ Gem::Specification.new do |spec|
   spec.summary     = 'Interactive TUI to sync encrypted credentials with 1Password'
   spec.description = 'Onboarding wizard, encrypted-credentials TUI, and 1Password sync. Works inside Rails or standalone.'
   spec.license     = 'MIT'
-  spec.homepage    = 'https://github.com/way2do-it/easy_creds'
+  spec.homepage    = 'https://github.com/pniemczyk/easy_creds'
   spec.required_ruby_version = '>= 3.2.0'
   spec.metadata['rubygems_mfa_required'] = 'true'
-  spec.metadata['homepage_uri']    = 'https://github.com/way2do-it/easy_creds'
-  spec.metadata['source_code_uri'] = 'https://github.com/way2do-it/easy_creds'
-  spec.metadata['changelog_uri']   = 'https://github.com/way2do-it/easy_creds/blob/main/CHANGELOG.md'
-  spec.metadata['bug_tracker_uri'] = 'https://github.com/way2do-it/easy_creds/issues'
+  spec.metadata['homepage_uri']      = 'https://github.com/pniemczyk/easy_creds'
+  spec.metadata['source_code_uri']   = 'https://github.com/pniemczyk/easy_creds/tree/main'
+  spec.metadata['documentation_uri'] = 'https://pniemczyk.github.io/easy_creds/'
+  spec.metadata['changelog_uri']     = 'https://github.com/pniemczyk/easy_creds/blob/main/CHANGELOG.md'
+  spec.metadata['bug_tracker_uri']   = 'https://github.com/pniemczyk/easy_creds/issues'
 
   spec.files = Dir[
     'lib/**/*.rb',

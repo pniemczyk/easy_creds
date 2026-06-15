@@ -2,6 +2,10 @@
 
 Interactive TUI for syncing encrypted Rails credentials with 1Password. Works inside Rails projects or as a standalone CLI.
 
+[![Gem Version](https://badge.fury.io/rb/easy_creds.svg)](https://rubygems.org/gems/easy_creds)
+
+**[💎 RubyGems](https://rubygems.org/gems/easy_creds)** &nbsp;|&nbsp; **[📖 Documentation](https://pniemczyk.github.io/easy_creds/)** &nbsp;|&nbsp; **[GitHub](https://github.com/pniemczyk/easy_creds)** &nbsp;|&nbsp; **[Changelog](CHANGELOG.md)**
+
 ## Features
 
 - **Full-screen TUI navigator** — browse all credential keys, generate values, pull from 1Password, or enter manually, all from one interface
@@ -21,9 +25,7 @@ Interactive TUI for syncing encrypted Rails credentials with 1Password. Works in
 Add to your Gemfile:
 
 ```ruby
-gem 'easy_creds', path: '~/git/cowork/gems/easy_creds'  # local path
-# or once published:
-# gem 'easy_creds'
+gem 'easy_creds'
 ```
 
 Then run:

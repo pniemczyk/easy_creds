@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>easy_creds Docs — Overview</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <a href="index.html" class="sidebar-logo">easy_creds</a>
+    <span class="sidebar-version">v1.0.1</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-label">Getting Started</div>
+      <a href="index.html" class="active">Overview</a>
+      <a href="getting-started.html">Getting Started</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Usage</div>
+      <a href="cli.html">CLI &amp; Rake</a>
+      <a href="tui.html">TUI Navigator</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Concepts</div>
+      <a href="one-password.html">1Password Sync</a>
+      <a href="local-overlay.html">Local Overlay</a>
+      <a href="configuration.html">Configuration</a>
+      <a href="templates.html">Templates</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Guides</div>
+      <a href="rails.html">Rails Integration</a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="https://github.com/pniemczyk/easy_creds" target="_blank">&#9654; GitHub</a>
+  </div>
+</aside>
+
+<div class="topbar">
+  <button class="hamburger" id="sidebarToggle" aria-label="Toggle navigation">&#9776;</button>
+  <a href="index.html" class="topbar-home">easy_creds Docs</a>
+  <span class="topbar-sep">&rsaquo;</span>
+  <span class="topbar-current">Overview</span>
+</div>
+
+<div class="layout">
+  <main class="content">
+    <div class="content-card">
+
+      <div class="hero">
+        <h1>easy_creds — sync encrypted Rails credentials with 1Password</h1>
+        <p>An interactive TUI for syncing encrypted Rails credentials with 1Password. Works inside Rails projects or as a standalone CLI — browse every credential key, generate values, pull from 1Password, or enter them manually, all from one interface.</p>
+        <div class="hero-buttons">
+          <a href="getting-started.html" class="btn btn-primary">Get Started</a>
+          <a href="https://github.com/pniemczyk/easy_creds" class="btn btn-secondary">View on GitHub</a>
+        </div>
+      </div>
+
+      <h2 id="quick-example">Quick Example</h2>
+      <p>Install the gem, scaffold an example for your project, then open the sync TUI — all through Rails tasks.</p>
+
+      <pre><code class="language-bash"># Install overlay initializer + gitignore rules
+bin/rails easy_creds:install
+
+# First time — scaffold example.yml
+bin/rails easy_creds:onboard
+
+# Day-to-day — open the sync TUI
+bin/rails credentials:sync</code></pre>
+
+      <h2 id="features">Features</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">&#x1F5C2;&#xFE0F;</span>
+          <h3>TUI Navigator</h3>
+          <p>A full-screen navigator to browse all credential keys, generate values, pull from 1Password, or enter manually — all from one interface.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">&#x1F500;</span>
+          <h3>Push / Pull Diff</h3>
+          <p>See exactly what changed before committing to 1Password. Push sends local credentials up; pull brings them down.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">&#x1F4C1;</span>
+          <h3>Local Overlay</h3>
+          <p>Keep machine-specific secrets in a gitignored <code>_local.yml.enc</code> that merges on top of the base credentials at boot.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">&#x1F9D9;</span>
+          <h3>Onboarding Wizard</h3>
+          <p>Scaffold an <code>example.yml</code> for any new project from bundled or custom templates.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">&#x1F50C;</span>
+          <h3>Provider Abstraction</h3>
+          <p>The 1Password CLI ships in v1; the seam is open for other providers.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">&#x1F511;</span>
+          <h3>1Password Sync</h3>
+          <p>Credentials and per-environment encryption keys are stored as 1Password secure notes with concealed fields.</p>
+        </div>
+      </div>
+
+      <h2 id="how-it-works">How It Works</h2>
+      <p>Nested credential keys are flattened to dotted 1Password fields. A value at <code>databases.primary.password</code> for the <code>staging</code> environment becomes the field <code>op://&lt;vault&gt;/staging/databases.primary.password</code>.</p>
+      <p>The per-environment Rails encryption key lives separately at <code>op://&lt;vault&gt;/credentials/&lt;env&gt;</code>, so the key that decrypts your <code>.yml.enc</code> travels with the credentials it protects.</p>
+
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+        <li>Ruby &ge; 3.2</li>
+        <li><a href="https://developer.1password.com/docs/cli/" target="_blank">1Password CLI</a> (<code>op</code>) installed and signed in</li>
+        <li>Rails &ge; 7.0 for Rails usage — or any directory for standalone usage</li>
+      </ul>
+
+      <footer>
+        easy_creds v1.0.1 &middot; MIT License &middot; <a href="https://github.com/pniemczyk/easy_creds">GitHub</a>
+      </footer>
+    </div>
+  </main>
+  <aside class="toc-sidebar">
+    <div class="toc-inner">
+      <p class="toc-title">On this page</p>
+      <nav id="toc"></nav>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+  hljs.highlightAll();
+  document.querySelectorAll('pre code').forEach(block => {
+    const lang = block.className.replace('hljs language-', '').replace('language-', '').split(' ')[0];
+    if (lang) { const b = document.createElement('span'); b.className = 'lang-badge'; b.textContent = lang; block.parentElement.appendChild(b); }
+  });
+  const toc = document.getElementById('toc');
+  const headings = document.querySelectorAll('.content-card h2, .content-card h3');
+  headings.forEach(h => {
+    if (!h.id) h.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent;
+    a.className = h.tagName === 'H3' ? 'toc-h3' : 'toc-h2'; toc.appendChild(a);
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { const l = toc.querySelector(`a[href="#${e.target.id}"]`); if (l) l.classList.toggle('active', e.isIntersecting); });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  headings.forEach(h => observer.observe(h));
+  document.querySelectorAll('pre code').forEach(block => {
+    const btn = document.createElement('button'); btn.className = 'copy-btn'; btn.title = 'Copy to clipboard'; btn.innerHTML = '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"></rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"></path></svg>';
+    btn.onclick = () => { navigator.clipboard.writeText(block.textContent); btn.innerHTML = '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"></polyline></svg>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML = '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"></rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"></path></svg>'; btn.classList.remove('copied'); }, 2000); };
+    block.parentElement.style.position = 'relative'; block.parentElement.appendChild(btn);
+  });
+  document.querySelectorAll('.content-card h2').forEach(h => {
+    const a = document.createElement('a'); a.className = 'anchor-icon'; a.href = '#' + h.id; a.innerHTML = '#'; h.appendChild(a);
+  });
+
+  // Mobile sidebar toggle
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const sidebar = document.querySelector('.sidebar');
+  if (sidebarToggle && sidebar) {
+    sidebarToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+    document.addEventListener('click', e => {
+      if (!sidebar.contains(e.target) && !sidebarToggle.contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    });
+  }
+</script>
+</body>
+</html>
