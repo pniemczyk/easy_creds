@@ -1,0 +1,7 @@
+secret_key_base: <CHANGE_ME>
+
+databases:
+  primary:
+    url: postgres://service:password@localhost/service_production
+
+api_key: <CHANGE_ME>

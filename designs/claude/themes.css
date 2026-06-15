@@ -1,0 +1,105 @@
+/* easy_creds — TUI themes
+   All themes share structure; only color tokens change.
+   Tokens are deliberately small and semantic.
+*/
+
+:root {
+  --tui-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tui-cell-w: 9.6px;     /* approximate em-width for JetBrains Mono at 16px */
+  --tui-line-h: 22px;
+  --tui-radius: 14px;
+  --tui-pad: 22px;
+  --tui-glow: 0 0 0 1px var(--tui-border), 0 30px 80px -30px rgba(0,0,0,.6);
+}
+
+/* ─── Midnight (default) ─────────────────────────────────────── */
+.theme-midnight {
+  --tui-bg:        #0b0d12;
+  --tui-bg-deep:   #06080c;
+  --tui-bg-soft:   #11141c;
+  --tui-pane:      #0e1118;
+  --tui-pane-2:    #141823;
+  --tui-border:    #1f2433;
+  --tui-border-2:  #2a3146;
+  --tui-fg:        #d6dae6;
+  --tui-fg-dim:    #7a8195;
+  --tui-fg-deep:   #4a5063;
+  --tui-accent:    #7aa2ff;   /* cyan/blue active */
+  --tui-accent-2:  #b794ff;   /* magenta */
+  --tui-ok:        #8ce39c;
+  --tui-warn:      #f5cf7b;
+  --tui-err:       #ff7a8b;
+  --tui-cursor:    #7aa2ff;
+  --tui-selection: rgba(122,162,255,.16);
+  --tui-shadow:    0 30px 80px -30px rgba(0,0,0,.9);
+  --tui-scanline:  rgba(255,255,255,.012);
+}
+
+/* ─── Paper (warm light) ─────────────────────────────────────── */
+.theme-paper {
+  --tui-bg:        #f4f1ea;
+  --tui-bg-deep:   #ece8df;
+  --tui-bg-soft:   #ebe6db;
+  --tui-pane:      #fbf9f3;
+  --tui-pane-2:    #f1ede3;
+  --tui-border:    #d9d2c2;
+  --tui-border-2:  #c4bba8;
+  --tui-fg:        #2a2620;
+  --tui-fg-dim:    #6f6655;
+  --tui-fg-deep:   #998f7a;
+  --tui-accent:    #1f6feb;
+  --tui-accent-2:  #a14ec2;
+  --tui-ok:        #2d8a4a;
+  --tui-warn:      #c08019;
+  --tui-err:       #c4313f;
+  --tui-cursor:    #1f6feb;
+  --tui-selection: rgba(31,111,235,.10);
+  --tui-shadow:    0 30px 80px -30px rgba(54,42,21,.35);
+  --tui-scanline:  transparent;
+}
+
+/* ─── Solar (warm dark, solarized-ish) ──────────────────────── */
+.theme-solar {
+  --tui-bg:        #1d1816;
+  --tui-bg-deep:   #15110f;
+  --tui-bg-soft:   #241e1b;
+  --tui-pane:      #221c19;
+  --tui-pane-2:    #2c2521;
+  --tui-border:    #3a312c;
+  --tui-border-2:  #50443d;
+  --tui-fg:        #ede4d4;
+  --tui-fg-dim:    #a89884;
+  --tui-fg-deep:   #6e6253;
+  --tui-accent:    #f0a868;   /* amber */
+  --tui-accent-2:  #e07b80;   /* coral */
+  --tui-ok:        #b8c97a;
+  --tui-warn:      #f0c674;
+  --tui-err:       #e07b80;
+  --tui-cursor:    #f0a868;
+  --tui-selection: rgba(240,168,104,.14);
+  --tui-shadow:    0 30px 80px -30px rgba(0,0,0,.9);
+  --tui-scanline:  rgba(255,255,255,.012);
+}
+
+/* ─── Synth (high-contrast vapor) ──────────────────────────── */
+.theme-synth {
+  --tui-bg:        #14091f;
+  --tui-bg-deep:   #0a0414;
+  --tui-bg-soft:   #1c0c2c;
+  --tui-pane:      #18092a;
+  --tui-pane-2:    #210d36;
+  --tui-border:    #36174f;
+  --tui-border-2:  #5b2782;
+  --tui-fg:        #f1e7ff;
+  --tui-fg-dim:    #b09ed1;
+  --tui-fg-deep:   #6e5b8f;
+  --tui-accent:    #51e6ff;
+  --tui-accent-2:  #ff5cf0;
+  --tui-ok:        #5dffb1;
+  --tui-warn:      #ffd166;
+  --tui-err:       #ff6b94;
+  --tui-cursor:    #51e6ff;
+  --tui-selection: rgba(81,230,255,.14);
+  --tui-shadow:    0 30px 90px -20px rgba(255,92,240,.25), 0 30px 80px -30px rgba(0,0,0,.9);
+  --tui-scanline:  rgba(255,255,255,.02);
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>easy_creds · TUI redesign</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="themes.css" />
+
+  <style>
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: #0a0c11;
+      color: #cdd2dd;
+      font-family: "Inter", system-ui, sans-serif;
+      overflow: hidden;
+    }
+    /* spinner + caret animations */
+    @keyframes tui-spin { 0%{content:"⠋"} 12%{content:"⠙"} 24%{content:"⠹"} 36%{content:"⠸"} 48%{content:"⠼"} 60%{content:"⠴"} 72%{content:"⠦"} 84%{content:"⠧"} 100%{content:"⠇"} }
+    .tui-spin::before { content: "⠋"; animation: tui-frames 1s steps(8) infinite; display: inline-block; }
+    @keyframes tui-frames {
+      0%   { content:"⠋"; }
+      12%  { content:"⠙"; }
+      25%  { content:"⠸"; }
+      37%  { content:"⠴"; }
+      50%  { content:"⠦"; }
+      62%  { content:"⠧"; }
+      75%  { content:"⠇"; }
+      87%  { content:"⠏"; }
+      100% { content:"⠋"; }
+    }
+    .tui-spin { font-family: "JetBrains Mono", monospace; }
+    .tui-spin::before { animation-duration: 0.8s; }
+
+    @keyframes tui-blink { 50% { opacity: 0; } }
+    .tui-caret { animation: tui-blink 1s steps(1) infinite; }
+
+    /* Smooth scaling artboards */
+    .tui { font-feature-settings: "calt", "liga"; }
+
+    /* Default-screen-label hidden helper */
+    .screen-label { display: block; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- React -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- Starters + primitives + screens -->
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="terminal.jsx"></script>
+  <script type="text/babel" src="screens-1.jsx"></script>
+  <script type="text/babel" src="screens-init.jsx"></script>
+  <script type="text/babel" src="screens-2.jsx"></script>
+
+  <script type="text/babel">
+    const DEFAULTS = /*EDITMODE-BEGIN*/{
+      "theme": "midnight",
+      "scanlines": true,
+      "focusInit": false
+    }/*EDITMODE-END*/;
+
+    function App() {
+      const [t, setTweak] = useTweaks(DEFAULTS);
+      const theme = t.theme;
+
+      // Frame artboards (design_canvas)
+      const board = (id, label, w, h, children) => (
+        <DCArtboard id={id} label={label} width={w} height={h}>
+          <div data-screen-label={label} style={{ width: w, height: h, padding: 28, background: themeBg(theme), boxSizing: "border-box" }}>
+            {children}
+          </div>
+        </DCArtboard>
+      );
+
+      return (
+        <>
+          <DesignCanvas
+            title="easy_creds · TUI redesign"
+            subtitle="Modern terminal UI — 8 screens · interactive Init Navigator · 4 themes"
+            background="#070910"
+            initialZoom={0.46}
+          >
+            <DCSection id="hero" title="01 · The main TUI" subtitle="Init Navigator — interactive. Click to focus, then press g / t / o / m / b / s / ? to drive it.">
+              {board("init-live", "Init Navigator · interactive", 1280, 820,
+                <ScreenInitNavigator theme={theme} interactive />
+              )}
+            </DCSection>
+
+            <DCSection id="entry" title="02 · Entry points" subtitle="What you see when you type easy_creds — depending on where you are.">
+              {board("welcome", "Welcome · outside a project", 1100, 820,
+                <ScreenWelcome theme={theme} />
+              )}
+              {board("sync", "Sync · action menu", 1180, 820,
+                <ScreenSync theme={theme} />
+              )}
+            </DCSection>
+
+            <DCSection id="sync" title="03 · Push / pull" subtitle="A unified diff before any write. Three exits: apply, review, or cancel.">
+              {board("diff", "Push · review diff", 1280, 820,
+                <ScreenDiff theme={theme} />
+              )}
+            </DCSection>
+
+            <DCSection id="health" title="04 · Health" subtitle="Doctor surfaces every dependency in one pass, with one-keystroke fixes.">
+              {board("doctor", "Doctor · system check", 1180, 820,
+                <ScreenDoctor theme={theme} />
+              )}
+            </DCSection>
+
+            <DCSection id="manage" title="05 · Manage" subtitle="Templates and global settings, both terminal-native.">
+              {board("templates", "Templates · library", 1180, 820,
+                <ScreenTemplates theme={theme} />
+              )}
+              {board("settings", "Settings · global config", 1180, 820,
+                <ScreenSettings theme={theme} />
+              )}
+            </DCSection>
+          </DesignCanvas>
+
+          <TweaksPanel title="Tweaks">
+            <TweakSection title="Theme">
+              <TweakRadio
+                value={t.theme} onChange={(v) => setTweak("theme", v)}
+                options={[
+                  { value: "midnight", label: "Midnight" },
+                  { value: "paper",    label: "Paper" },
+                  { value: "solar",    label: "Solar" },
+                  { value: "synth",    label: "Synth" },
+                ]}
+              />
+            </TweakSection>
+            <TweakSection title="Display">
+              <TweakToggle value={t.scanlines} onChange={(v) => setTweak("scanlines", v)} label="Subtle scanlines" />
+            </TweakSection>
+            <TweakSection title="Tip">
+              <div style={{ fontSize: 12, color: "rgba(255,255,255,.5)", lineHeight: 1.5 }}>
+                Click the <b>Init Navigator</b> artboard, then press
+                <span style={{ color: "#7aa2ff" }}> g · t · o · m · b · T · R · O · s · ?</span>
+              </div>
+            </TweakSection>
+          </TweaksPanel>
+        </>
+      );
+    }
+
+    function themeBg(theme) {
+      // Subtle outer gutter color per theme, behind the terminal window
+      return ({
+        midnight: "#06080c",
+        paper:    "#e3ddcf",
+        solar:    "#15110f",
+        synth:    "#0a0414",
+      })[theme] || "#06080c";
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("app"));
+    root.render(<App />);
+  </script>
+</body>
+</html>

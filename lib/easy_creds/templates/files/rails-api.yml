@@ -1,0 +1,20 @@
+secret_key_base: <CHANGE_ME>
+
+databases:
+  primary:
+    url: postgres://myapp:password@localhost/myapp_production
+
+app:
+  host: api.myapp.example.com
+
+active_record_encryption:
+  primary_key: <CHANGE_ME>
+  deterministic_key: <CHANGE_ME>
+  key_derivation_salt: <CHANGE_ME>
+
+crypt_secret: <CHANGE_ME>
+
+oauth:
+  google:
+    client_id: <CHANGE_ME>
+    client_secret: <CHANGE_ME>

@@ -1,0 +1,33 @@
+# Application domain
+app:
+  host: example.com
+  # cdn_host: cdn.example.com    # set for staging/prod
+  allowed_hosts:
+    - example.com
+    - www.example.com
+    # - staging.example.com      # set for staging
+
+# CORS / API access
+cors:
+  origins:
+    - https://example.com
+    - https://www.example.com
+    # - https://staging.example.com   # staging only
+
+# Database (rails fullstack)
+database:
+  url: postgres://localhost:5432/__APP_NAME___development
+  # url: postgres://prod-host:5432/__APP_NAME___production   # production
+
+# Secrets — fill via TUI on first sync
+secret_key_base:
+active_record_encryption:
+  primary_key:
+  deterministic_key:
+  key_derivation_salt:
+
+# Third-party (examples)
+stripe:
+  publishable_key:
+  secret_key:
+  webhook_secret:
